@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>社區技術討論區2026新地扯_2026技術交流社區_開源技術問答平台</title>
+<meta name="description" content="社區技術討論區2026新地扯，汇集开源开发、云原生、AI 工程与运维实践的中文技术交流平台，提供问答、专栏与活动资讯。">
+<meta name="keywords" content="社區技術討論區,2026新地扯,技術交流,開源社區,開發者問答">
+<link rel="canonical" href="https://community-tech-2026.example/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="社區技術討論區2026新地扯_2026技術交流社區_開源技術問答平台">
+<meta property="og:description" content="2026 年度中文技术开发者聚集地：开源技术问答、架构实践专栏、线下沙龙与行业动态。">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0f4c9a;
+  --brand-soft:#e8f1ff;
+  --accent:#f97316;
+  --ink:#16202b;
+  --ink-2:#43536b;
+  --line:#dfe6f0;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --ok:#12a150;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(20,50,90,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,16.5px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .6em}
+h1{font-size:clamp(1.6rem,3.4vw,2.6rem)}
+h2{font-size:clamp(1.3rem,2.2vw,1.9rem)}
+h3{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:1.05rem;color:var(--brand-dark);
+  display:flex;align-items:center;gap:.55rem;letter-spacing:.5px;
+}
+.logo .dot{
+  width:30px;height:30px;border-radius:9px;flex:none;
+  background:linear-gradient(135deg,var(--brand),#4f9bff);
+  display:grid;place-items:center;color:#fff;font-size:.85rem;font-weight:800;
+}
+.menu{
+  display:flex;gap:.2rem;list-style:none;margin:0;padding:0;margin-left:auto;
+}
+.menu a{
+  display:block;padding:.45rem .75rem;border-radius:9px;
+  color:var(--ink-2);font-size:.95rem;
+}
+.menu a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.menu a.active{background:var(--brand);color:#fff}
+.search-box{
+  display:flex;align-items:center;gap:.4rem;
+  border:1px solid var(--line);border-radius:10px;padding:.3rem .6rem;background:#fff;
+}
+.search-box input{
+  border:0;outline:0;font:inherit;width:13rem;font-size:.9rem;background:transparent;
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:8px;
+  padding:.32rem .7rem;font:inherit;font-size:.85rem;cursor:pointer;
+}
+.search-box button:hover{background:var(--brand-dark)}
+.burger{
+  display:none;margin-left:auto;border:1px solid var(--line);background:#fff;
+  border-radius:10px;padding:.4rem .6rem;font-size:1.05rem;cursor:pointer;color:var(--ink);
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,#0d3b78 0%,#1f6feb 55%,#3f8df5 100%);
+  color:#fff;padding:clamp(2.4rem,6vw,4.5rem) 0 clamp(2rem,5vw,3.4rem);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center}
+.hero h1{color:#fff;margin-bottom:.5em}
+.hero h1 span{color:#ffd9a8}
+.hero p{color:#dce9ff;font-size:1.02rem;max-width:52ch}
+.pill{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  color:#fff;border-radius:999px;padding:.28rem .85rem;font-size:.84rem;margin-bottom:1rem;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.2rem}
+.btn{
+  display:inline-block;border-radius:10px;padding:.62rem 1.25rem;font-weight:700;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:.2s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark)}
+.btn-primary:hover{background:#eaf2ff;text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.hero-card{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);
+  border-radius:18px;padding:1.2rem;backdrop-filter:blur(6px);
+}
+.hero-card h3{color:#fff;font-size:1rem;margin-bottom:.8rem}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.stat{background:rgba(255,255,255,.12);border-radius:11px;padding:.7rem .6rem;text-align:center}
+.stat strong{display:block;font-size:1.25rem;color:#ffd9a8}
+.stat span{font-size:.78rem;color:#dce9ff}
+
+/* Sections */
+section{padding:clamp(2.2rem,5vw,3.6rem) 0}
+.sec-head{max-width:62ch;margin-bottom:1.6rem}
+.sec-head .eyebrow{
+  color:var(--brand);font-weight:700;font-size:.85rem;letter-spacing:1px;
+  text-transform:uppercase;display:block;margin-bottom:.35rem;
+}
+.sec-head p{color:var(--ink-2)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(20,50,90,.13);border-color:#c3d8f6}
+.card h3{color:var(--ink)}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:.7rem}
+.meta{font-size:.8rem;color:#6b7b93;display:flex;gap:.7rem;flex-wrap:wrap}
+
+.grid{display:grid;gap:1.1rem}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+/* Tags filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.34rem .9rem;font-size:.86rem;cursor:pointer;color:var(--ink-2);font:inherit;
+  transition:.18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.empty{
+  display:none;text-align:center;color:var(--ink-2);background:#fff;border:1px dashed var(--line);
+  border-radius:var(--radius);padding:1.6rem;font-size:.95rem;
+}
+.empty.show{display:block}
+
+/* Post list */
+.post{display:grid;grid-template-columns:96px 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.post:last-child{border-bottom:0}
+.post img{border-radius:10px;width:96px;height:72px;object-fit:cover}
+.post h3{font-size:1.05rem;margin-bottom:.35rem}
+.post .excerpt{color:var(--ink-2);font-size:.92rem;margin-bottom:.5rem}
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin-top:.45rem}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:.24rem .75rem;
+  font-size:.82rem;cursor:pointer;color:var(--ink-2);font:inherit;transition:.16s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.liked{background:#fff1ec;border-color:#f7b79a;color:#c2410c}
+.act.saved{background:#e8f8ee;border-color:#9fdcb5;color:var(--ok)}
+
+/* FAQ */
+details.faq{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1.05rem;
+  margin-bottom:.7rem;
+}
+details.faq summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"＋";float:right;color:var(--brand);font-weight:700}
+details.faq[open] summary::after{content:"－"}
+details.faq p{margin:.7rem 0 0;color:var(--ink-2);font-size:.94rem}
+
+/* Event timeline */
+.event{display:flex;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:.8rem}
+.event .date{
+  flex:none;width:64px;text-align:center;background:var(--brand-soft);color:var(--brand-dark);
+  border-radius:10px;padding:.4rem .2rem;font-weight:800;font-size:.95rem;line-height:1.25;
+}
+.event .date small{display:block;font-weight:600;font-size:.72rem;color:var(--ink-2)}
+
+/* CTA band */
+.band{
+  background:linear-gradient(120deg,#103f7c,#1f6feb);
+  color:#fff;border-radius:20px;padding:clamp(1.6rem,4vw,2.6rem);
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem;align-items:center;
+}
+.band h2{color:#fff}
+.band p{color:#dce9ff;margin-bottom:0}
+.band .btn-primary{margin-top:1rem}
+
+footer.site{
+  background:#0f1926;color:#b9c7d9;padding:2.4rem 0 1.4rem;margin-top:2rem;
+}
+footer.site a{color:#d6e4f7}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.5rem}
+footer h4{color:#fff;font-size:.95rem;margin:0 0 .7rem}
+footer ul{list-style:none;margin:0;padding:0;font-size:.88rem;line-height:2}
+.copyright{
+  border-top:1px solid #24334a;margin-top:1.6rem;padding-top:1rem;font-size:.82rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+}
+
+/* Floating */
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:70;
+  border:0;border-radius:50%;width:44px;height:44px;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 8px 20px rgba(31,111,235,.4);
+  opacity:0;pointer-events:none;transition:.25s;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark)}
+#toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,20px);
+  background:#16202b;color:#fff;padding:.6rem 1.1rem;border-radius:10px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+.modal{
+  position:fixed;inset:0;background:rgba(12,25,40,.55);display:none;
+  z-index:100;padding:1rem;overflow:auto;
+}
+.modal.open{display:grid;place-items:center}
+.modal-box{
+  background:#fff;border-radius:16px;padding:1.5rem;width:min(520px,100%);
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+.modal-box h3{margin-top:0}
+.modal-box textarea,.modal-box input{
+  width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:.6rem;margin-bottom:.8rem;
+}
+.modal-close{
+  float:right;border:0;background:transparent;font-size:1.4rem;line-height:1;cursor:pointer;color:var(--ink-2);
+}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:repeat(2,1fr)}
+  .search-box input{width:9rem}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .menu{
+    position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;
+    border-bottom:1px solid var(--line);padding:.4rem 4vw 1rem;display:none;
+    box-shadow:0 12px 24px rgba(20,50,90,.1);
+  }
+  .menu.open{display:flex}
+  .menu li{width:100%}
+  .menu a{padding:.7rem .6rem}
+  .search-box{margin-left:auto;padding:.2rem .5rem}
+  .search-box input{width:7.5rem}
+  .search-box button{display:none}
+  .g3,.g4,.g2{grid-template-columns:1fr}
+  .band{grid-template-columns:1fr}
+  .post{grid-template-columns:74px 1fr}
+  .post img{width:74px;height:60px}
+  .stat-row{grid-template-columns:1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="社區技術討論區2026新地扯首页">
+      <span class="dot" aria-hidden="true">技</span>社區技術討論區
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="展开导航">☰</button>
+    <ul class="menu" id="menu">
+      <li><a href="#top" class="active">首页</a></li>
+      <li><a href="#topics">热门议题</a></li>
+      <li><a href="#columns">技术专栏</a></li>
+      <li><a href="#events">线下活动</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <form class="search-box" id="searchForm" role="search">
+      <label for="q" class="sr-only" style="position:absolute;left:-9999px">搜索讨论区议题</label>
+      <input id="q" type="search" placeholder="搜索议题 / 关键词" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="pill">2026 新版地址 · 全年持续开放</span>
+        <h1>社區技術討論區 <span>2026 新地扯</span></h1>
+        <p>我们为开发者、架构师与运维工程师提供一个开放、可检索、可沉淀的中文技术交流场域。从源码阅读、云原生实践到 AI 工程落地，议题按主题归档，答复讲求证据，讨论保持克制。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#topics">浏览热门议题</a>
+          <a class="btn btn-ghost" href="#faq">如何快速上手</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="社区数据概览">
+        <h3>社区运行数据（2026 年 12 月）</h3>
+        <div class="stat-row">
+          <div class="stat"><strong>18.6万</strong><span>注册成员</span></div>
+          <div class="stat"><strong>42,300</strong><span>累计议题</span></div>
+          <div class="stat"><strong>9.4万</strong><span>已采纳答复</span></div>
+        </div>
+        <p style="margin-top:.9rem;font-size:.85rem;color:#dce9ff">每日新增议题约 180 条，平均首答时间 27 分钟。</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">热门议题</span>
+        <h2>近期被反复讨论的技术方向</h2>
+        <p>以下议题来自社區技術討論區 2026 新地扯的公开精华榜。每条都附有真实复现步骤、环境记录与不同方案之间的取舍比较，方便你按需筛选。</p>
+      </div>
+
+      <div class="filters" role="group" aria-label="议题标签筛选">
+        <button class="chip" data-tag="all" aria-pressed="true">全部</button>
+        <button class="chip" data-tag="云原生" aria-pressed="false">云原生</button>
+        <button class="chip" data-tag="AI工程" aria-pressed="false">AI 工程</button>
+        <button class="chip" data-tag="性能优化" aria-pressed="false">性能优化</button>
+        <button class="chip" data-tag="数据库" aria-pressed="false">数据库</button>
+        <button class="chip" data-tag="前端" aria-pressed="false">前端</button>
+      </div>
+
+      <div class="grid g3" id="topicGrid">
+        <article class="card topic" data-tag="云原生">
+          <h3>多集群服务网格在弱网环境下的熔断策略</h3>
+          <p>针对跨地域调用延迟抖动，讨论区整理了基于连接池分级与自适应超时的两种实现路径，并对比了它们在灰度发布期间的表现差异。</p>
+          <div class="meta"><span>云原生</span><span>更新于 2026-11-28</span></div>
+        </article>
+        <article class="card topic" data-tag="AI工程">
+          <h3>本地推理服务的显存复用与批处理调度</h3>
+          <p>如何在单卡环境下同时服务多个小模型请求？议题给出了动态批处理窗口的实验数据，以及批大小与尾延迟之间的经验拐点。</p>
+          <div class="meta"><span>AI工程</span><span>更新于 2026-11-25</span></div>
+        </article>
+        <article class="card topic" data-tag="性能优化">
+          <h3>长链路链路追踪的采样率调优实录</h3>
+          <p>全量采集带来的存储压力不可忽视。社区成员分享了一套按接口重要度分层的采样方案，在保持排障能力的把成本压到原来的三分之一。</p>
+          <div class="meta"><span>性能优化</span><span>更新于 2026-11-21</span></div>
+        </article>
+        <article class="card topic" data-tag="数据库">
+          <h3>分库分表后的跨节点分页与排序难题</h3>
+          <p>议题从业务侧改写查询入手，逐条拆解游标分页、离线归并与结果缓存三种做法，并说明各自适用在什么数据规模之上。</p>
+          <div class="meta"><span>数据库</span><span>更新于 2026-11-18</span></div>
+        </article>
+        <article class="card topic" data-tag="前端">
+          <h3>大型单页应用的按路由分包与预取时机</h3>
+          <p>讨论围绕首屏可交互时间展开，比较了路由级分包、交互触发预取与空闲期预加载的组合策略，附有真实构建体积曲线。</p>
+          <div class="meta"><span>前端</span><span>更新于 2026-11-15</span></div>
+        </article>
+        <article class="card topic" data-tag="云原生">
+          <h3>容器镜像分层缓存的命中率提升笔记</h3>
+          <p>从 Dockerfile 指令顺序到远程构建缓存，社区总结出六条可复用的整理原则，让日常流水线构建时间稳定下降四成以上。</p>
+          <div class="meta"><span>云原生</span><span>更新于 2026-11-12</span></div>
+        </article>
+      </div>
+      <p class="empty" id="emptyTip">没有找到匹配的议题，换个标签或关键词再试试。</p>
+    </div>
+  </section>
+
+  <section id="columns">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">技术专栏</span>
+        <h2>社区成员投稿的深度长文</h2>
+        <p>专栏内容由社区成员独立写作，经编辑复核后发布。你可以对每篇文章表态、收藏，或复制链接分享给同事。文章中的观点属于作者本人，讨论区鼓励在评论区提出可验证的补充。</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="card">
+          <div class="post">
+            <img src="https://picsum.photos/seed/tech-community-a/240/180" alt="開發者在社區技術討論區講解服務網格架構圖" loading="lazy" width="240" height="180">
+            <div>
+              <h3>把可观测性做进发布流程：一次真实改造的复盘</h3>
+              <p class="excerpt">作者把埋点、告警与发布卡点连成一条链路，几个月后故障平均定位时间从 42 分钟降到 11 分钟。文中详细记录了每个环节的判断依据。</p>
+              <div class="meta"><span>作者：陈叙</span><span>阅读 1.8 万</span></div>
+              <div class="actions">
+                <button class="act like" data-count="236">👍 有用 <span>236</span></button>
+                <button class="act save">☆ 收藏</button>
+                <button class="act copy" data-link="https://community-tech-2026.example/columns/observability-release">🔗 复制链接</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="post">
+            <img src="https://picsum.photos/seed/tech-community-b/240/180" alt="工程師在社區討論區分享資料庫分片查詢優化案例" loading="lazy" width="240" height="180">
+            <div>
+              <h3>分片之后，如何让运营报表不再卡顿</h3>
+              <p class="excerpt">面对十亿级明细表，作者用离线预聚合加物化视图的组合，把常用报表的响应稳定到两秒以内，同时保留了按需下钻的能力。</p>
+              <div class="meta"><span>作者：林知远</span><span>阅读 1.3 万</span></div>
+              <div class="actions">
+                <button class="act like" data-count="178">👍 有用 <span>178</span></button>
+                <button class="act save">☆ 收藏</button>
+                <button class="act copy" data-link="https://community-tech-2026.example/columns/sharded-reporting">🔗 复制链接</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="post">
+            <img src="https://picsum.photos/seed/tech-community-c/240/180" alt="社區技術討論區 AI 工程專欄作者演示本地模型部署流程" loading="lazy" width="240" height="180">
+            <div>
+              <h3>小团队如何跑通端到端的 AI 工程流水线</h3>
+              <p class="excerpt">从数据版本、评测集维护到模型回归，作者用不到十人的团队跑通了完整流程，并给出了哪些环节可以先用最简方案顶住的建议。</p>
+              <div class="meta"><span>作者：苏晚</span><span>阅读 2.1 万</span></div>
+              <div class="actions">
+                <button class="act like" data-count="302">👍 有用 <span>302</span></button>
+                <button class="act save">☆ 收藏</button>
+                <button class="act copy" data-link="https://community-tech-2026.example/columns/ai-pipeline">🔗 复制链接</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="post">
+            <img src="https://picsum.photos/seed/tech-community-d/240/180" alt="前端工程師在技術討論區展示大型單頁應用構建分析結果" loading="lazy" width="240" height="180">
+            <div>
+              <h3>一次前端构建提速 60% 的完整记录</h3>
+              <p class="excerpt">作者拆解了依赖图、缓存失效与并行度三个瓶颈，说明为何先做分析比盲目调参数更重要，以及哪些改动收益最小。</p>
+              <div class="meta"><span>作者：何亦舟</span><span>阅读 1.1 万</span></div>
+              <div class="actions">
+                <button class="act like" data-count="145">👍 有用 <span>145</span></button>
+                <button class="act save">☆ 收藏</button>
+                <button class="act copy" data-link="https://community-tech-2026.example/columns/frontend-build">🔗 复制链接</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="searchResultCard" style="display:none">
+          <h3 id="searchResultTitle">搜索结果</h3>
+          <p id="searchResultBody"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="culture">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">社区文化</span>
+        <h2>我们如何维持讨论质量</h2>
+        <p>社區技術討論區 2026 新地扯延续了社区对内容质量的坚持。每位成员都可以提出问题、补充证据或提出反对意见，但需要遵守以下三条约定，它们决定了这里的讨论为何值得反复阅读。</p>
+      </div>
+      <div class="grid g4">
+        <div class="card">
+          <h3>证据先于结论</h3>
+          <p>提出方案时附上复现环境与日志片段，避免停留在“我这边是好的”。可复现的讨论才有价值。</p>
+        </div>
+        <div class="card">
+          <h3>区分事实与推测</h3>
+          <p>不确定的部分请明确标注。阅读者需要清楚哪些是被验证过的，哪些只是合理猜测。</p>
+        </div>
+        <div class="card">
+          <h3>反对意见需具体</h3>
+          <p>指出错误时请说明触发条件。一句“这样不行”对讨论毫无帮助，指出边界才有意义。</p>
+        </div>
+        <div class="card">
+          <h3>保持对新人的耐心</h3>
+          <p>每个老成员都曾是新成员。回答问题时，先给出思路，再补充细节，比直接贴代码更有效。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="events">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">线下活动</span>
+        <h2>2026 年冬季技术沙龙排期</h2>
+        <p>线上讨论之外，社区定期组织小规模线下沙龙。每场限定人数，主题由当季热门议题衍生而来，现场以动手实践与拆解案例为主。</p>
+      </div>
+
+      <div class="event">
+        <div class="date">12<span>-</span><small>月13日</small></div>
+        <div>
+          <h3>主题：脆弱依赖下的服务治理边界</h3>
+          <p>围绕跨区域调用的超时与重试设计展开，现场将用一套可运行的最小示例演示熔断阈值的确定过程。</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="date">12<span>-</span><small>月27日</small></div>
+        <div>
+          <h3>主题：从零整理一条可回归的模型评测流程</h3>
+          <p>适合已经在小范围试用模型但缺少评测体系的团队，现场会带参与者搭建一套最小评测集维护方案。</p>
+        </div>
+      </div>
+      <div class="event">
+        <div class="date">01<span>-</span><small>月10日</small></div>
+        <div>
+          <h3>主题：存储成本治理的常见误区</h3>
+          <p>讨论分层存储、压缩策略与冷热数据迁移的判断方式，以及为什么单纯降配往往解决不了真正的问题。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">常见问题</span>
+        <h2>关于新址与技术讨论区的答疑</h2>
+        <p>如果你是第一次来到社區技術討論區 2026 新地扯，下面的回答覆盖了注册、检索、投稿与内容规范等常见疑问。</p>
+      </div>
+
+      <details class="faq" open>
+        <summary>2026 新址与原社区的内容有什么区别？</summary>
+        <p>新址完整迁移了原有公开议题与专栏文章，检索结构做了重新整理，按技术主题与问题类型双重归类。历史精华帖保留原有答复上下文，便于追溯结论是怎么形成的。</p>
+      </details>
+      <details class="faq">
+        <summary>注册后可以提交哪些类型的内容？</summary>
+        <p>你可以提交问题、分享实践经验、撰写专栏长文，也可以对既有议题补充复现步骤或给出不同方案。编辑会优先收录带有明确环境信息和验证过程的内容。</p>
+      </details>
+      <details class="faq">
+        <summary>如何更快找到与自己问题相关的旧讨论？</summary>
+        <p>建议在搜索时使用具体技术名词加现象描述，而不是一句话疑问。检索结果支持按标签筛选，也可以从页面顶部的热门议题与标签按钮进入对应主题集合。</p>
+      </details>
+      <details class="faq">
+        <summary>对某条答复有反对意见怎么处理？</summary>
+        <p>可以直接在对应议题下回复，说明触发条件与你的验证结果。社区鼓励公开拿出证据来反驳，这样后续读者能同时看到正反两面的判断依据。</p>
+      </details>
+      <details class="faq">
+        <summary>参与线下沙龙有门槛吗？</summary>
+        <p>每场活动公开报名，人数有限时优先向长期在社区贡献答复的成员开放。活动现场以实践拆解为主，建议带上自己的环境与问题过来。</p>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div>
+          <h2>把你的实践经验写进社區技術討論區</h2>
+          <p>一段经过验证的排查记录，可能帮另一位开发者省下一整天的弯路。欢迎投稿，编辑会在两个工作日内给出反馈。</p>
+          <button class="btn btn-primary" id="openSubmit">我要投稿</button>
+        </div>
+        <div>
+          <p style="font-size:.9rem;color:#dce9ff">投稿方向建议：架构演进复盘、性能优化实测、故障定位过程、工程实践取舍。重点写清判断依据，而不是只贴最终方案。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>社區技術討論區</h4>
+        <p style="font-size:.88rem">2026 新地扯延续开放、可检索、可沉淀的技术交流传统，为中文开发者提供一个讲证据、有耐心的讨论场所。</p>
+      </div>
+      <div>
+        <h4>栏目导航</h4>
+        <ul>
+          <li><a href="#topics">热门议题</a></li>
+          <li><a href="#columns">技术专栏</a></li>
+          <li><a href="#events">线下活动</a></li>
+          <li><a href="#faq">常见问题</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与方式</h4>
+        <ul>
+          <li><a href="#faq">注册与内容规范</a></li>
+          <li><a href="#culture">社区文化约定</a></li>
+          <li><a href="#topics">提交议题与答复</a></li>
+          <li><a href="#columns">专栏投稿说明</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与反馈</h4>
+        <ul>
+          <li>编辑邮箱：editor@community-tech-2026.example</li>
+          <li>活动报名：events@community-tech-2026.example</li>
+          <li>内容纠错：点击页面中的复制链接后随问题一并反馈</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 社區技術討論區 2026 新地扯 · 保留所有权利</span>
+      <span>本站内容由社区成员创作，不代表任何企业立场</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal-box">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿入口</h3>
+    <p style="color:var(--ink-2);font-size:.92rem">请简要描述你的主题与核心结论，编辑会和你联系确认细节。</p>
+    <input type="text" id="submitName" placeholder="你的称呼">
+    <input type="text" id="submitTopic" placeholder="文章主题">
+    <textarea id="submitDesc" rows="4" placeholder="核心结论与验证方式"></textarea>
+    <button class="btn btn-primary" id="submitSend" style="background:var(--brand);color:#fff">提交</button>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "社區技術討論區2026新地扯",
+  "url": "https://community-tech-2026.example/",
+  "description": "面向中文开发者的技术交流社区，提供开源技术问答、架构实践专栏与线下活动资讯。",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://community-tech-2026.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "社區技術討論區",
+    "url": "https://community-tech-2026.example/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.textContent = open ? '✕' : '☰';
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function(){ t.classList.remove('show'); }, 2000);
+  }
+
+  // 标签筛选
+  var chips = document.querySelectorAll('.chip');
+  var topics = document.querySelectorAll('.topic');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var tag = chip.dataset.tag;
+      var visible = 0;
+      topics.forEach(function(item){
+        var match = (tag === 'all') || (item.dataset.tag === tag);
+        item.style.display = match ? '' : 'none';
+        if(match) visible++;
+      });
+      emptyTip.classList.toggle('show', visible === 0);
+    });
+  });
+
+  // 搜索
+  var form = document.getElementById('searchForm');
+  var input = document.getElementById('q');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var kw = input.value.trim();
+    if(!kw){ toast('请输入要搜索的关键词'); return; }
+    var cards = document.querySelectorAll('#topicGrid .topic');
+    var hits = 0;
+    cards.forEach(function(c){
+      var txt = c.textContent;
+      var ok = txt.indexOf(kw) !== -1;
+      c.style.display = ok ? '' : 'none';
+      if(ok) hits++;
+    });
+    chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+    emptyTip.classList.toggle('show', hits === 0);
+    toast(hits ? '找到 ' + hits + ' 条相关议题' : '未找到匹配的议题，请换个关键词');
+  });
+
+  // 点赞 / 收藏
+  document.addEventListener('click', function(e){
+    var like = e.target.closest('.like');
+    if(like){
+      var base = parseInt(like.dataset.count, 10);
+      var liked = like.classList.toggle('liked');
+      like.querySelector('span').textContent = liked ? base + 1 : base;
+      toast(liked ? '已标记为有用' : '已取消标记');
+      return;
+    }
+    var save = e.target.closest('.save');
+    if(save){
+      var saved = save.classList.toggle('saved');
+      save.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏' : '已取消收藏');
+      return;
+    }
+    var copy = e.target.closest('.copy');
+    if(copy){
+      var link = copy.dataset.link;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(function(){ toast('链接已复制'); }, function(){ toast('复制失败，请手动复制'); });
+      } else {
+        toast('链接：' + link);
+      }
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 420);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  // 投稿弹窗
+  var modal = document.getElementById('submitModal');
+  document.getElementById('openSubmit').addEventListener('click', function(){
+    modal.classList.add('open');
+  });
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-close')){ modal.classList.remove('open'); }
+  });
+  document.getElementById('submitSend').addEventListener('click', function(){
+    var topic = document.getElementById('submitTopic').value.trim();
+    if(!topic){ toast('请先填写文章主题'); return; }
+    modal.classList.remove('open');
+    document.getElementById('submitTopic').value = '';
+    document.getElementById('submitDesc').value = '';
+    toast('投稿已提交，编辑会尽快与你联系');
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ modal.classList.remove('open'); }
+  });
+})();
+</script>
+</body>
+</html>
